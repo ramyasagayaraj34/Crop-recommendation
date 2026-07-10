@@ -1,0 +1,25 @@
+Crop Name,Terrain,Planting Month,Yield Expectation,Expected Harvest
+Cotton,Plain,January,Low,May-June
+Cotton,Plain,February,Medium,June-July
+Cotton,Plain,March,Good,July-August
+Cotton,Plain,April,Good,August-September
+Cotton,Plain,May,Good,September-October
+Cotton,Plain,June,Very Good,October-November
+Cotton,Plain,July,Good,November-December
+Cotton,Plain,August,Medium,December-January
+Cotton,Plain,September,Low,January-February
+Cotton,Plain,October,Medium (Irrigated only),February-March
+Cotton,Plain,November,Low,March-April
+Cotton,Plain,December,Low,April-May
+Cotton,Hill,January,Not Suitable,-
+Cotton,Hill,February,Not Suitable,-
+Cotton,Hill,March,Low,August-September
+Cotton,Hill,April,Medium,September-October
+Cotton,Hill,May,Good,October-November
+Cotton,Hill,June,Good,November-December
+Cotton,Hill,July,Medium,December-January
+Cotton,Hill,August,Low,January-February
+Cotton,Hill,September,Not Recommended,-
+Cotton,Hill,October,Not Suitable,-
+Cotton,Hill,November,Not Suitable,-
+Cotton,Hill,December,Not Suitable,-

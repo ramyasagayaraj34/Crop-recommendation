@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farming</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Smart Farming</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/recommend">Recommendation</a></li>
+        <li><a href="/details">Detail</a></li>
+        <li><a href="/irrigation">Irrigation</a></li>
+        <li><a href="/guidance">Guidance</a></li>
+        <li><a href="/about">About Us</a></li>
+    </ul>
+</div>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

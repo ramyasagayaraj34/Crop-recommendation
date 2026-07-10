@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Irrigation Guidance</h2>
+    <form method="POST">
+        <label for="crop">Select Crop:</label>
+<select name="crop" id="crop" required>
+    <option value="" disabled {% if not selected_crop %}selected{% endif %}>-- Select a Crop --</option>
+    {% for crop in crops %}
+        <option value="{{ crop }}" {% if selected_crop==crop %}selected{% endif %}>{{ crop }}</option>
+    {% endfor %}
+</select>
+
+        <label for="temperature">Temperature (°C):</label>
+        <input type="number" step="0.1" name="temperature" id="temperature" value="{{ temperature }}" required>
+
+        <label for="moisture">Moisture (%):</label>
+        <input type="number" step="0.1" name="moisture" id="moisture" value="{{ moisture }}" required>
+
+        <button type="submit">Check Irrigation</button>
+    </form>
+
+    {% if output %}
+    <div class="result {% if "Yes" in output %}yes-box{% else %}no-box{% endif %}">
+        {{ output }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="details">
+    <h2>Crop Details</h2>
+
+    <form method="POST">
+        <label>Select Crop</label>
+        <select name="crop" required>
+            <option value="">-- Choose Crop --</option>
+            {% for crop in crops %}
+                <option value="{{ crop }}"
+                    {% if crop == selected_crop %}selected{% endif %}>
+                    {{ crop }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="btn" style="margin-top:15px;">View Details</button>
+    </form>
+
+    {% if crop_detail is not none %}
+        <hr style="margin:25px 0;">
+
+        <p><strong>Crop:</strong> {{ crop_detail["Crop"] }}</p>
+        <p><strong>Best Landscape:</strong> {{ crop_detail["Best Landscape"] }}</p>
+        <p><strong>Irrigation Type:</strong> {{ crop_detail["Irrigation Type"] }}</p>
+        <p><strong>Duration:</strong> {{ crop_detail["Duration"] }}</p>
+        <p><strong>Best Month to Plant:</strong> {{ crop_detail["Best Month to Plant"] }}</p>
+        <p><strong>Best Month to Harvest:</strong> {{ crop_detail["Best Month to Harvest"] }}</p>
+        <p><strong>Best Month to Sell:</strong> {{ crop_detail["Best Month to Sell"] }}</p>
+        <p><strong>Tip / Note:</strong> {{ crop_detail["Tip / Note"] }}</p>
+    {% endif %}
+</div>
+
+{% endblock %}

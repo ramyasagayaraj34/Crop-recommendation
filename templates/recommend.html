@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="recommendation-container">
+    <h2>Crop Recommendation</h2>
+
+    <form method="POST">
+
+        <label>Temperature</label>
+        <input type="number" name="temperature" required
+               value="{{ request.form.temperature or '' }}">
+
+        <label>Humidity</label>
+        <input type="number" name="humidity" required
+               value="{{ request.form.humidity or '' }}">
+
+        <label>Moisture</label>
+        <input type="number" name="moisture" required
+               value="{{ request.form.moisture or '' }}">
+
+        <label>Soil Type</label>
+        <select name="soil" required>
+            <option value="" disabled {% if not request.form.soil %}selected{% endif %}>-- Select Soil --</option>
+            <option value="Sandy" {% if request.form.soil=='Sandy' %}selected{% endif %}>Sandy</option>
+            <option value="Loamy" {% if request.form.soil=='Loamy' %}selected{% endif %}>Loamy</option>
+            <option value="Clayey" {% if request.form.soil=='Clayey' %}selected{% endif %}>Clayey</option>
+            <option value="Black" {% if request.form.soil=='Black' %}selected{% endif %}>Black</option>
+            <option value="Red" {% if request.form.soil=='Red' %}selected{% endif %}>Red</option>
+        </select>
+
+        <label>Nitrogen</label>
+        <input type="number" name="nitrogen" required
+               value="{{ request.form.nitrogen or '' }}">
+
+        <label>Phosphorous</label>
+        <input type="number" name="phosphorous" required
+               value="{{ request.form.phosphorous or '' }}">
+
+        <label>Potassium</label>
+        <input type="number" name="potassium" required
+               value="{{ request.form.potassium or '' }}">
+
+        <button class="btn">Recommend</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><strong>Crop:</strong> {{ result.crop }}</p>
+        <p><strong>Fertilizer:</strong> {{ result.fertilizer }}</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
